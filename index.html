@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DataPitch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+
+    <header>
+      <div class="eyebrow">DataPitch · Barça forwards</div>
+      <h1>Will he get 2+ shots on target?</h1>
+      <div class="controls">
+        <select id="opponent"></select>
+        <div class="toggle" id="venue">
+          <button data-home="1">Home</button>
+          <button data-home="0">Away</button>
+        </div>
+        <span class="muted" id="through"></span>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>Forwards, ranked</h2>
+        <p class="muted small">Chance of 2+ shots on target, if he plays. Click a player.</p>
+        <ol id="players"></ol>
+      </section>
+
+      <section class="panel">
+        <div class="top">
+          <div>
+            <h2 id="name"></h2>
+            <div class="muted" id="match"></div>
+          </div>
+          <div class="big"><span id="prob"></span><small>%</small></div>
+        </div>
+        <div class="meter"><div id="meter"></div></div>
+        <div class="muted small" id="odds"></div>
+
+        <h3>Why the model says this</h3>
+        <div id="factors"></div>
+
+        <div class="explain">
+          <div class="tag" id="source"></div>
+          <p id="explain"></p>
+        </div>
+
+        <h3>Recent form</h3>
+        <table>
+          <thead><tr><th>Date</th><th>Match</th><th>Comp</th><th>Min</th><th>SOT</th></tr></thead>
+          <tbody id="recent"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <section class="panel" id="model">
+      <h2>How the model was chosen</h2>
+      <p class="muted small">3 models trained on older LaLiga games and tested on newer ones (5 rounds).
+        Winner = best ROC AUC among models whose percentages beat a simple average guess.</p>
+      <div class="model-grid">
+        <table>
+          <thead><tr><th>Model</th><th>ROC AUC</th><th>Log loss</th></tr></thead>
+          <tbody id="scores"></tbody>
+        </table>
+        <img src="roc_curve.png" alt="ROC curves">
+      </div>
+    </section>
+
+    <footer class="muted small">Model estimates, not guarantees. Not betting advice.</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
